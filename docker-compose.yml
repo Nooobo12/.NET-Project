@@ -1,0 +1,104 @@
+version: '3.9'
+
+# BuildKit is required for --mount=type=cache in Dockerfiles.
+# It is enabled by default in Docker Desktop and Docker Engine >= 23.
+# If builds fail with "unknown flag: --mount", run: export DOCKER_BUILDKIT=1
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: microservices
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d microservices"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  catalog-service:
+    build:
+      context: .
+      dockerfile: services/CatalogService/Dockerfile
+    ports:
+      - "5001:8080"
+    environment:
+      ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=catalog;Username=admin;Password=admin"
+      Redis__ConnectionString: "redis:6379"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__User: guest
+      RabbitMQ__Pass: guest
+      Jwt__Key: "super-secret-key-change-in-prod-32chars!"
+      Jwt__Issuer: "identity-service"
+      Jwt__Audience: "microservices"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  ordering-service:
+    build:
+      context: .
+      dockerfile: services/OrderingService/Dockerfile
+    ports:
+      - "5002:8080"
+    environment:
+      ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=ordering;Username=admin;Password=admin"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__User: guest
+      RabbitMQ__Pass: guest
+      Jwt__Key: "super-secret-key-change-in-prod-32chars!"
+      Jwt__Issuer: "identity-service"
+      Jwt__Audience: "microservices"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  identity-service:
+    build:
+      context: .
+      dockerfile: services/IdentityService/Dockerfile
+    ports:
+      - "5003:8080"
+    environment:
+      Jwt__Key: "super-secret-key-change-in-prod-32chars!"
+      Jwt__Issuer: "identity-service"
+      Jwt__Audience: "microservices"
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - catalog-service
+      - ordering-service
+      - identity-service

@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* { font-family: 'Inter', sans-serif !important; }
+
+/* ── Page background: clean off-white ── */
+body, .swagger-ui { background: #F4F7FA !important; }
+
+/* ── Topbar: full-height, bold blue ── */
+.swagger-ui .topbar {
+  background: #8F2D56 !important;
+  padding: 0 !important;
+  min-height: 56px !important;
+  display: flex !important;
+  align-items: center !important;
+  box-shadow: 0 3px 10px rgba(143,45,86,0.35) !important;
+}
+.swagger-ui .topbar .wrapper {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 28px !important;
+}
+/* Hide default logo and input */
+.swagger-ui .topbar-wrapper img,
+.swagger-ui .topbar .download-url-wrapper { display: none !important; }
+/* Service name */
+.swagger-ui .topbar-wrapper::before {
+  content: '🔐  Identity Service  |  API Docs';
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* ── Info block ── */
+.swagger-ui .info { margin: 28px 0 20px !important; }
+.swagger-ui .info .title {
+  color: #006BA6 !important;
+  font-size: 1.9rem !important;
+  font-weight: 700 !important;
+}
+.swagger-ui .info p { color: #4A5568 !important; }
+
+/* ── Authorize bar: fix the white strip ── */
+.swagger-ui .scheme-container {
+  background: #ffffff !important;
+  border: 1px solid #D1DCE8 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+  padding: 12px 20px !important;
+  margin-bottom: 20px !important;
+}
+.swagger-ui .btn.authorize {
+  background: #8F2D56 !important;
+  border: none !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  padding: 8px 18px !important;
+}
+.swagger-ui .btn.authorize svg { fill: #fff !important; }
+.swagger-ui .btn.authorize:hover { background: #D81159 !important; }
+
+/* ── Tag group headers ── */
+.swagger-ui .opblock-tag {
+  color: #1A202C !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid #D1DCE8 !important;
+  padding-bottom: 8px !important;
+}
+
+/* ── Operation blocks: white cards ── */
+.swagger-ui .opblock {
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  border: 1px solid #D1DCE8 !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+  margin-bottom: 8px !important;
+  overflow: hidden !important;
+}
+
+/* GET */
+.swagger-ui .opblock.opblock-get { border-left: 4px solid #0496FF !important; }
+.swagger-ui .opblock.opblock-get .opblock-summary-method {
+  background: #0496FF !important; color: #fff !important;
+  border-radius: 4px !important; font-weight: 700 !important;
+  min-width: 70px !important; text-align: center !important;
+}
+
+/* POST */
+.swagger-ui .opblock.opblock-post { border-left: 4px solid #FFBC42 !important; }
+.swagger-ui .opblock.opblock-post .opblock-summary-method {
+  background: #FFBC42 !important; color: #1A202C !important;
+  border-radius: 4px !important; font-weight: 700 !important;
+  min-width: 70px !important; text-align: center !important;
+}
+
+/* PUT */
+.swagger-ui .opblock.opblock-put { border-left: 4px solid #006BA6 !important; }
+.swagger-ui .opblock.opblock-put .opblock-summary-method {
+  background: #006BA6 !important; color: #fff !important;
+  border-radius: 4px !important; font-weight: 700 !important;
+  min-width: 70px !important; text-align: center !important;
+}
+
+/* DELETE */
+.swagger-ui .opblock.opblock-delete { border-left: 4px solid #D81159 !important; }
+.swagger-ui .opblock.opblock-delete .opblock-summary-method {
+  background: #D81159 !important; color: #fff !important;
+  border-radius: 4px !important; font-weight: 700 !important;
+  min-width: 70px !important; text-align: center !important;
+}
+
+/* PATCH */
+.swagger-ui .opblock.opblock-patch { border-left: 4px solid #8F2D56 !important; }
+.swagger-ui .opblock.opblock-patch .opblock-summary-method {
+  background: #8F2D56 !important; color: #fff !important;
+  border-radius: 4px !important; font-weight: 700 !important;
+  min-width: 70px !important; text-align: center !important;
+}
+
+/* Operation summary text */
+.swagger-ui .opblock-summary-path { color: #1A202C !important; font-weight: 600 !important; }
+.swagger-ui .opblock-summary-description { color: #4A5568 !important; }
+
+/* Expanded body */
+.swagger-ui .opblock-body { background: #F9FAFB !important; }
+.swagger-ui .opblock-section-header {
+  background: #F4F7FA !important;
+  border-bottom: 1px solid #D1DCE8 !important;
+}
+.swagger-ui .opblock-section-header h4 { color: #006BA6 !important; font-weight: 600 !important; }
+
+/* Parameters table */
+.swagger-ui table thead tr th {
+  background: #EBF2F8 !important;
+  color: #006BA6 !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid #D1DCE8 !important;
+}
+.swagger-ui table tbody tr td { color: #2D3748 !important; }
+.swagger-ui .parameter__name { color: #D81159 !important; font-weight: 600 !important; }
+.swagger-ui .parameter__type { color: #4A5568 !important; }
+
+/* Execute / Cancel buttons */
+.swagger-ui .btn.execute {
+  background: #0496FF !important;
+  border: none !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+.swagger-ui .btn.execute:hover { background: #006BA6 !important; }
+.swagger-ui .btn.cancel {
+  border: 2px solid #D81159 !important;
+  color: #D81159 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  font-weight: 600 !important;
+}
+
+/* Response codes */
+.swagger-ui .response-col_status { color: #006BA6 !important; font-weight: 700 !important; }
+
+/* Code blocks */
+.swagger-ui .microlight,
+.swagger-ui .highlight-code {
+  background: #1A202C !important;
+  border-radius: 6px !important;
+  color: #7ECFFF !important;
+  padding: 12px !important;
+}
+
+/* Models section */
+.swagger-ui section.models {
+  background: #ffffff !important;
+  border: 1px solid #D1DCE8 !important;
+  border-radius: 8px !important;
+}
+.swagger-ui section.models h4 { color: #006BA6 !important; font-weight: 700 !important; }
+.swagger-ui .model-title { color: #D81159 !important; font-weight: 600 !important; }
+.swagger-ui .model { color: #2D3748 !important; }
+
+/* Authorize modal */
+.swagger-ui .dialog-ux .modal-ux {
+  background: #ffffff !important;
+  border: 1px solid #D1DCE8 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12) !important;
+}
+.swagger-ui .dialog-ux .modal-ux-header {
+  background: #006BA6 !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+.swagger-ui .dialog-ux .modal-ux-header h3 { color: #fff !important; }
+.swagger-ui .dialog-ux .modal-ux-content p,
+.swagger-ui .dialog-ux .modal-ux-content label { color: #2D3748 !important; }
+
+/* Inputs */
+.swagger-ui input[type=text],
+.swagger-ui input[type=password],
+.swagger-ui textarea,
+.swagger-ui select {
+  background: #F4F7FA !important;
+  border: 1px solid #D1DCE8 !important;
+  color: #1A202C !important;
+  border-radius: 6px !important;
+}
+.swagger-ui input[type=text]:focus,
+.swagger-ui textarea:focus {
+  border-color: #0496FF !important;
+  box-shadow: 0 0 0 3px rgba(4,150,255,0.15) !important;
+  outline: none !important;
+}
+
+/* Wrapper background */
+.swagger-ui .wrapper { background: transparent !important; }
